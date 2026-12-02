@@ -1,0 +1,6 @@
+{
+  "name": "Speed Açaí",
+  "description": "Website institucional e catálogo da Speed Açaí em Posto da Mata, Bahia. Açaís premium, cremes, sorvetes e acompanhamentos no atacado e varejo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

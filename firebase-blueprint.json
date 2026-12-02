@@ -1,0 +1,260 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated customer or administrator profile isolated by user UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Customer display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 150,
+          "description": "Verified account email address."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["customer", "admin"],
+          "description": "Access role; client creation strictly restricted to customer."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-validated creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-validated update timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "QuoteRequest": {
+      "title": "QuoteRequest",
+      "description": "Saved wholesale simulation, catalog quote, or customer inquiry owned by a verified user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique quote identifier matching the document ID."
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Customer or business contact name."
+        },
+        "customerEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 150,
+          "description": "Verified customer email address."
+        },
+        "quoteType": {
+          "type": "string",
+          "enum": ["atacado_simulador", "produto_catalogo", "contato"],
+          "description": "Source workflow of the saved request."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Summary title of the simulation or product quote."
+        },
+        "packageType": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40,
+          "description": "Wholesale package line identifier when applicable."
+        },
+        "containerType": {
+          "type": "string",
+          "enum": ["copo", "garrafinha"],
+          "description": "Simulated container format."
+        },
+        "containerSizeMl": {
+          "type": "integer",
+          "enum": [300, 500, 700],
+          "description": "Simulated container capacity in milliliters."
+        },
+        "boxesQuantity": {
+          "type": "integer",
+          "description": "Number of 10L boxes simulated (1 to 500)."
+        },
+        "estimatedProfitBrl": {
+          "type": "number",
+          "description": "Estimated profit in BRL."
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 600,
+          "description": "Additional details, selected toppings, or message."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["salva", "enviada_whatsapp", "atendida"],
+          "description": "Lifecycle status of the quote request."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-validated creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-validated update timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "customerName",
+        "customerEmail",
+        "quoteType",
+        "title",
+        "notes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authoritative administrator membership marker document.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Administrator UID."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-validated creation timestamp."
+        }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "SiteMedia": {
+      "title": "SiteMedia",
+      "description": "Publicly viewable showcase photography for Hero, Instagram gallery, Store/Factory cards, and extra real store photos, managed strictly by verified admin.",
+      "type": "object",
+      "properties": {
+        "slotId": {
+          "type": "string",
+          "enum": [
+            "hero_unidade",
+            "historia_posto_mata",
+            "insta_1",
+            "insta_2",
+            "insta_3",
+            "insta_4",
+            "loja_self_service",
+            "loja_self_service_2",
+            "loja_teixeira",
+            "loja_teixeira_2",
+            "loja_turmalina",
+            "loja_turmalina_2",
+            "fabrica_propria",
+            "fabrica_2",
+            "fabrica_3",
+            "extra_1",
+            "extra_2",
+            "extra_3",
+            "extra_4",
+            "extra_5",
+            "extra_6"
+          ],
+          "description": "Target UI photo slot identifier matching the document ID."
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 350000,
+          "description": "Compressed JPEG/WebP data URI or HTTPS image URL."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "description": "Optional short title for added store/gallery photos."
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 140,
+          "description": "Optional photo description or alt caption."
+        },
+        "posX": {
+          "type": "integer",
+          "description": "Horizontal object-position percentage (0 to 100)."
+        },
+        "posY": {
+          "type": "integer",
+          "description": "Vertical object-position percentage (0 to 100)."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Admin UID that last updated the photo."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-validated update timestamp."
+        }
+      },
+      "required": ["slotId", "imageUrl", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles isolated to the profile owner or verified admin."
+    },
+    "/quotes/{quoteId}": {
+      "schema": { "$ref": "#/entities/QuoteRequest" },
+      "description": "Saved B2B profit simulations, catalog orders, and contact inquiries."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role verification documents."
+    },
+    "/siteMedia/{slotId}": {
+      "schema": { "$ref": "#/entities/SiteMedia" },
+      "description": "Public storefront showcase photos for Instagram and Store/Factory sections."
+    }
+  }
+}
